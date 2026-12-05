@@ -12,6 +12,9 @@ public static class RunGuards
         => DataIDs.HoHAllTerritories.Contains(territory)
            && territory is not (DataIDs.HoHMapId1 or DataIDs.HoHMapId11 or DataIDs.HoHMapId21);
 
+    public static bool ElapsedAtLeast(long sinceMs, long nowMs, long limitMs)
+        => sinceMs >= 0 && nowMs - sinceMs >= limitMs;
+
     /// <summary>
     /// 「跑完再停」（時間／趟數／寶藏數上限、或使用者要求）只在一趟裡面才需要等；
     /// 不在天之御柱、也不在進場途中＝沒有一趟要跑完，直接停。

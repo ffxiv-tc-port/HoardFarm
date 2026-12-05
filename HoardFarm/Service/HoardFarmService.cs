@@ -62,6 +62,8 @@ public class HoardFarmService : IDisposable
     private bool startedInUserRun;
     // 進場前的重試輪數；換區（含進出天之御柱）與開始時歸零。
     private readonly ProgressWatch progress = new();
+    private const long NavmeshGoneStopMs = 10_000;
+    private long navmeshGoneSince = -1;
     private DateTime runStarted;
     private bool safetyUsed;
     private bool searchMode;
@@ -184,6 +186,7 @@ public class HoardFarmService : IDisposable
         SessionFoundHoards = 0;
         startedInUserRun = InHoHDuty;
         progress.Reset();
+        navmeshGoneSince = -1;
         running = true;
         HoardModeStatus = Strings.HoardFarm_Status_Running;
         HoardModeError = "";
@@ -280,6 +283,18 @@ public class HoardFarmService : IDisposable
 
         SessionTime++;
         Config.OverallTime++;
+
+        // 卸載期間下面的安全檢查都不跑；重載只要幾秒，真的不見了才停。
+        var now = Environment.TickCount64;
+        if (PluginInstalled(NavmeshIPC.Name))
+            navmeshGoneSince = -1;
+        else if (navmeshGoneSince < 0)
+            navmeshGoneSince = now;
+        else if (RunGuards.ElapsedAtLeast(navmeshGoneSince, now, NavmeshGoneStopMs))
+        {
+            StopOnNavmeshGone();
+            return;
+        }
 
         if (!NavmeshIPC.NavIsReady())
         {
@@ -641,6 +656,14 @@ public class HoardFarmService : IDisposable
         HoardModeError = notice;
         ChatGui.Print($"[HoardFarm] {notice}");
         return true;
+    }
+
+    private void StopOnNavmeshGone()
+    {
+        var seconds = NavmeshGoneStopMs / 1000;
+        PluginLog.Information($"[HoardFarm] vnavmesh 已卸載超過 {seconds} 秒，停止（地區 {Player.Territory}，沒有退出任務）");
+        StopAll(Strings.HoardFarm_StopReason_NavmeshGone);
+        ChatGui.Print($"[HoardFarm] {string.Format(Strings.HoardFarm_NavmeshGoneNotice, seconds)}");
     }
 
     // 只停下並說明，不退出任務、不移動：要不要退出由使用者自己決定。

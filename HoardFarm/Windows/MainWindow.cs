@@ -87,7 +87,8 @@ public class MainWindow : Window
 
     public override void Draw()
     {
-        using (_ = ImRaii.Disabled(!PluginInstalled(NavmeshIPC.Name)))
+        // 只擋「開始」：在跑時 vnavmesh 中途不見也要能取消勾選來停。
+        using (_ = ImRaii.Disabled(!HoardService.IsRunning && !PluginInstalled(NavmeshIPC.Name)))
         {
             var enabled = HoardService.HoardMode;
             if (ImGui.Checkbox(Strings.MainWindow_EnableHoardFarmMode, ref enabled))

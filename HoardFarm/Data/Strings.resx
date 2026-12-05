@@ -316,4 +316,10 @@ HoardFarm has stopped and did nothing else; it did not abandon the duty for you.
     <data name="HoardFarm_Status_IntuitionNoAnswer" xml:space="preserve">
         <value>No answer to Intuition</value>
     </data>
+    <data name="HoardFarm_StopReason_NavmeshGone" xml:space="preserve">
+        <value>vnavmesh unloaded</value>
+    </data>
+    <data name="HoardFarm_NavmeshGoneNotice" xml:space="preserve">
+        <value>vnavmesh has been unloaded for more than {0} seconds, so HoardFarm has stopped (it did not abandon the duty for you). Load vnavmesh again, then start again.</value>
+    </data>
 </root>

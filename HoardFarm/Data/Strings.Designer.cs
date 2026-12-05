@@ -918,5 +918,23 @@ namespace HoardFarm.Data {
                 return ResourceManager.GetString("HoardFarm_Status_IntuitionNoAnswer", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to vnavmesh unloaded.
+        /// </summary>
+        internal static string HoardFarm_StopReason_NavmeshGone {
+            get {
+                return ResourceManager.GetString("HoardFarm_StopReason_NavmeshGone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to vnavmesh has been unloaded for more than {0} seconds, so HoardFarm has stopped (it did not abandon t.
+        /// </summary>
+        internal static string HoardFarm_NavmeshGoneNotice {
+            get {
+                return ResourceManager.GetString("HoardFarm_NavmeshGoneNotice", resourceCulture);
+            }
+        }
     }
 }
