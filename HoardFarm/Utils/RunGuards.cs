@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+
 namespace HoardFarm.Utils;
 
 // 純判斷：不碰遊戲狀態，呼叫端把值讀好傳進來（離線探針直接編入本檔與 DataIDs.cs）。
@@ -29,6 +32,14 @@ public static class RunGuards
     {
         if (msSinceFired >= 0 && msSinceFired < IntuitionResendAfterMs) return IntuitionStep.Wait;
         return sends < IntuitionMaxSends && canSend ? IntuitionStep.Send : IntuitionStep.GiveUp;
+    }
+
+    /// <summary>只算有派探險的僱員；一位都沒派＝沒有人「回來」。結束時間過了 10 秒才算回來（與先前相同）。</summary>
+    public static bool RetainersDone(IEnumerable<(bool HasVenture, long EndsAt)> retainers, bool all, long serverNow)
+    {
+        var sent = retainers.Where(r => r.HasVenture).ToList();
+        if (sent.Count == 0) return false;
+        return all ? sent.All(r => r.EndsAt + 10 <= serverNow) : sent.Any(r => r.EndsAt + 10 <= serverNow);
     }
 }
 

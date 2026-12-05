@@ -2,6 +2,7 @@
 using System.Linq;
 using ECommons.DalamudServices;
 using HoardFarm.IPC;
+using HoardFarm.Utils;
 using CSFramework = FFXIVClientStructs.FFXIV.Client.System.Framework.Framework;
 
 namespace HoardFarm.Service;
@@ -18,18 +19,14 @@ public class RetainerService
         {
             var data = RetainerApi.GetOfflineCharacterData(Svc.PlayerState.ContentId)?.RetainerData;
             if (data == null || data.Count == 0) return false;
-            return all ? data.All(e => CheckIsDone(e.VentureEndsAt)) : data.Any(e => CheckIsDone(e.VentureEndsAt));
+            // 沒派探險的僱員 VentureEndsAt＝0，不先濾掉就永遠算「回來了」（比照 AutoRetainer 自己的完成判斷）。
+            return RunGuards.RetainersDone(data.Select(e => (e.HasVenture, e.VentureEndsAt)), all, CSFramework.GetServerTime());
         }
         catch (Exception ex)
         {
             PluginLog.Warning($"[HoardFarm] 讀不到 AutoRetainer 的僱員資料，這次當作僱員還沒回來：{ex.Message}");
             return false;
         }
-    }
-
-    private static bool CheckIsDone(long time)
-    {
-        return time+10 <= CSFramework.GetServerTime();
     }
 
     public bool CanRunRetainer()
