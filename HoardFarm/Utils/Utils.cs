@@ -133,11 +133,14 @@ public static class Utils
     }
 
 
-    public static unsafe bool KyuseiInteractable()
+    public static bool KyuseiInteractable() => KyuseiDistance() is < 7f;
+
+    /// <summary>看不到九星（不在紅玉海或還沒載入）時回 null。</summary>
+    public static float? KyuseiDistance()
     {
         if (ObjectTable.TryGetFirst(e => e.BaseId == KyuseiDataId, out var npc))
-            return npc.Position.Distance(Player.Position) < 7f;
-        return false;
+            return npc.Position.Distance(Player.Position);
+        return null;
     }
 
     public static unsafe bool CanUsePomander(Pomander pomander)

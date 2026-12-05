@@ -53,6 +53,8 @@ public class HoardFarmService : IDisposable
     private volatile bool running;
     // 按開始時人已經在天之御柱裡＝那一趟是使用者自己進的；離開天之御柱之前，出錯也不替他放棄任務。
     private bool startedInUserRun;
+    // 進場前的重試輪數；換區（含進出天之御柱）與開始時歸零。
+    private readonly ProgressWatch progress = new();
     private DateTime runStarted;
     private bool safetyUsed;
     private bool searchMode;
@@ -174,6 +176,7 @@ public class HoardFarmService : IDisposable
         SessionRuns = 0;
         SessionFoundHoards = 0;
         startedInUserRun = InHoHDuty;
+        progress.Reset();
         running = true;
         HoardModeStatus = Strings.HoardFarm_Status_Running;
         HoardModeError = "";
@@ -297,9 +300,18 @@ public class HoardFarmService : IDisposable
                 return;
             }
 
+            if (RunGuards.ShouldStopOutsideRun(FinishRun || stopAfterRunRequested, InHoHDuty, EnteringOrLoading()))
+            {
+                PluginLog.Information($"[HoardFarm] 已達停止條件、人不在天之御柱也不在進場途中（地區 {Player.Territory}），直接停，不必走回九星旁");
+                HoardMode = false;
+                HoardModeStatus = Strings.HoardFarm_Status_Finished;
+                return;
+            }
+
             // 人在紅玉海但離九星太遠時也要走過去，否則沒有任何分支會接手。
             if (!InHoH && NotBusy() && !KyuseiInteractable())
             {
+                if (StopIfNoProgress(Strings.HoardFarm_Status_MoveToHoH)) return;
                 HoardModeStatus = Strings.HoardFarm_Status_MoveToHoH;
                 Enqueue(new MoveToHoHTask());
                 EnqueueWait(1000);
@@ -327,6 +339,7 @@ public class HoardFarmService : IDisposable
                     return;
                 }
 
+                if (StopIfNoProgress(Strings.HoardFarm_Status_EnteringHoH)) return;
                 HoardModeStatus = Strings.HoardFarm_Status_EnteringHoH;
                 Enqueue(new EnterHeavenOnHigh());
             }
@@ -570,6 +583,24 @@ public class HoardFarmService : IDisposable
         Enqueue(new LeaveDutyTask());
     }
 
+    private static bool EnteringOrLoading()
+        => Svc.Condition[ConditionFlag.BetweenAreas] || Svc.Condition[ConditionFlag.BetweenAreas51]
+           || Svc.Condition[ConditionFlag.WaitingForDuty] || Svc.Condition[ConditionFlag.BoundByDuty];
+
+    /// <summary>每排一輪「前往九星／進場」前呼叫；連續太多輪沒換區、沒進場、也沒更接近九星就停下並說明。回 true＝已停。</summary>
+    private bool StopIfNoProgress(string step)
+    {
+        if (!progress.Round(KyuseiDistance())) return false;
+
+        var rounds = progress.RoundsWithoutProgress;
+        var notice = string.Format(Strings.HoardFarm_NoProgressNotice, rounds, step);
+        PluginLog.Information($"[HoardFarm] 連續 {rounds} 輪「{step}」沒有進展（地區 {Player.Territory}，離九星 {KyuseiDistance()?.ToString("0.0") ?? "?"} 米），停止");
+        StopAll(Strings.HoardFarm_StopReason_NoProgress);
+        HoardModeError = notice;
+        ChatGui.Print($"[HoardFarm] {notice}");
+        return true;
+    }
+
     // 只停下並說明，不退出任務、不移動：要不要退出由使用者自己決定。
     private void StopOnUnsupportedFloor()
     {
@@ -618,6 +649,7 @@ public class HoardFarmService : IDisposable
     {
         if (territoryType is not (HoHMapId1 or HoHMapId11 or HoHMapId21))
             startedInUserRun = false;
+        progress.Reset();
 
         if (territoryType is HoHMapId11 or HoHMapId21)
         {

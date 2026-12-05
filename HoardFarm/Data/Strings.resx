@@ -307,4 +307,10 @@ HoardFarm has stopped and did nothing else; it did not abandon the duty for you.
     <data name="HoardFarm_StopReason_UnsupportedFloor" xml:space="preserve">
         <value>unsupported floor</value>
     </data>
+    <data name="HoardFarm_NoProgressNotice" xml:space="preserve">
+        <value>{0} rounds of "{1}" in a row made no progress (no zone change, did not enter, and did not get closer to Kyusei), so HoardFarm has stopped. Check teleport, mount, the save slot and the entry requirements, then start again.</value>
+    </data>
+    <data name="HoardFarm_StopReason_NoProgress" xml:space="preserve">
+        <value>no progress</value>
+    </data>
 </root>

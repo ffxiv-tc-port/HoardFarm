@@ -891,5 +891,23 @@ namespace HoardFarm.Data {
                 return ResourceManager.GetString("HoardFarm_StopReason_UnsupportedFloor", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} rounds of "{1}" in a row made no progress (no zone change, did not enter, and did not get closer.
+        /// </summary>
+        internal static string HoardFarm_NoProgressNotice {
+            get {
+                return ResourceManager.GetString("HoardFarm_NoProgressNotice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to no progress.
+        /// </summary>
+        internal static string HoardFarm_StopReason_NoProgress {
+            get {
+                return ResourceManager.GetString("HoardFarm_StopReason_NoProgress", resourceCulture);
+            }
+        }
     }
 }

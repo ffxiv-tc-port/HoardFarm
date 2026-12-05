@@ -300,4 +300,10 @@
     <data name="HoardFarm_StopReason_UnsupportedFloor" xml:space="preserve">
         <value>不支援的樓層</value>
     </data>
+    <data name="HoardFarm_NoProgressNotice" xml:space="preserve">
+        <value>連續 {0} 輪「{1}」都沒有進展（沒換地區、沒進場，離九星也沒有更近），已停止。請確認傳送、坐騎、存檔格與進場條件後再重新開始。</value>
+    </data>
+    <data name="HoardFarm_StopReason_NoProgress" xml:space="preserve">
+        <value>連續沒有進展</value>
+    </data>
 </root>
