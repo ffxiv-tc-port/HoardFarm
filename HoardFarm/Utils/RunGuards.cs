@@ -44,6 +44,10 @@ public static class RunGuards
         if (sent.Count == 0) return false;
         return all ? sent.All(r => r.EndsAt + 10 <= serverNow) : sent.Any(r => r.EndsAt + 10 <= serverNow);
     }
+
+    /// <summary>玩家發話的頻道（說話、喊話、小隊、悄悄話、公會、通訊貝、跨服通訊貝、情感動作等）。只看低 7 位元：高位是發話者與對象的關係。</summary>
+    public static bool IsPlayerChatChannel(int rawType)
+        => (rawType & 0x7F) is (>= 10 and <= 24) or 27 or 28 or 29 or 30 or 32 or 36 or 37 or (>= 101 and <= 107);
 }
 
 /// <summary>

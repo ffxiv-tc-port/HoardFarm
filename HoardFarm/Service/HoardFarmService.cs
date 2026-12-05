@@ -73,6 +73,9 @@ public class HoardFarmService : IDisposable
     public int SessionRuns;
     public int SessionTime;
 
+    // 每種寶藏訊息×頻道值只記一次 log；只在框架執行緒用。
+    private static readonly HashSet<string> LoggedChatTypes = [];
+
     // 由 IPC（任何執行緒）寫入、framework 執行緒在下一幀取走；null＝沒有待處理的外部停止。
     private string? pendingExternalStop;
 
@@ -766,6 +769,19 @@ public class HoardFarmService : IDisposable
         if (!running) return;
         var text = NormalizeGameText(message.TextValue);
         if (text.Length == 0) return;
+        if (!senseHoardMessage.Equals(text) && !noHoardMessage.Equals(text) && !hoardFoundMessage.Equals(text)) return;
+
+        // 只排除玩家發話的頻道，不寫系統頻道白名單：寶藏訊息實際的頻道值還沒在台服量過，白名單寫錯＝永遠收不到。
+        var raw = (int)type;
+        if (RunGuards.IsPlayerChatChannel(raw))
+        {
+            if (LoggedChatTypes.Add($"player:{raw}"))
+                PluginLog.Information($"[HoardFarm] 玩家頻道（{raw}）出現和寶藏訊息相同的文字，已忽略");
+            return;
+        }
+
+        if (LoggedChatTypes.Add($"{raw}:{text}"))
+            PluginLog.Information($"[HoardFarm] 寶藏訊息的頻道值 {raw}（0x{raw:X}）：「{text}」");
 
         if (senseHoardMessage.Equals(text))
         {
