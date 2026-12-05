@@ -954,5 +954,14 @@ namespace HoardFarm.Data {
                 return ResourceManager.GetString("HoardFarm_Status_Error_StatusWindow", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your vnavmesh is too old to stop only HoardFarm's own navigation, so stopping HoardFarm will stop al.
+        /// </summary>
+        internal static string HoardFarm_NavmeshOwnedFallbackNotice {
+            get {
+                return ResourceManager.GetString("HoardFarm_NavmeshOwnedFallbackNotice", resourceCulture);
+            }
+        }
     }
 }

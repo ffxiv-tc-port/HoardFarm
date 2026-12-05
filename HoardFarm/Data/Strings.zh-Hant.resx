@@ -322,4 +322,7 @@
         <value>讀不到深層迷宮的狀態視窗（叫出後等了 {0} 秒仍沒就緒），無法確認身上的魔陶器。
 這不是魔陶器不夠；請確認深層迷宮的狀態視窗能正常顯示後再開始。</value>
     </data>
+    <data name="HoardFarm_NavmeshOwnedFallbackNotice" xml:space="preserve">
+        <value>vnavmesh 版本較舊，沒有「只停自己的導航」功能；HoardFarm 停止時改用全部停止，其他插件正在走的路也會一起停。更新 vnavmesh 即可避免。</value>
+    </data>
 </root>

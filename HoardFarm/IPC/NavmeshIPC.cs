@@ -1,5 +1,6 @@
 ﻿﻿using Dalamud.Plugin.Ipc;
 using ECommons;
+using HoardFarm.Data;
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
@@ -21,6 +22,11 @@ public static class NavmeshIPC
     private static ICallGateSubscriber<Vector3, bool, bool>? _pathfindAndMoveTo;
     private static ICallGateSubscriber<bool>? _pathfindInProgress;
 
+    // 帶擁有者的端點（vnavmesh 新版才有）：停止時只停自己送出的導航，不碰別的插件或使用者的。
+    private static ICallGateSubscriber<Vector3, bool, string, bool>? _pathfindAndMoveToOwned;
+    private static ICallGateSubscriber<string, bool>? _stopIfOwner;
+    private static bool ownedFallbackNoticed;
+
     // 只建訂閱端、不需要 vnavmesh 已載入；呼叫時才由 Execute 判斷它在不在。
     internal static void Init()
     {
@@ -36,6 +42,9 @@ public static class NavmeshIPC
 
             _pathfindAndMoveTo = PluginInterface.GetIpcSubscriber<Vector3, bool, bool>($"{Name}.SimpleMove.PathfindAndMoveTo");
             _pathfindInProgress = PluginInterface.GetIpcSubscriber<bool>($"{Name}.SimpleMove.PathfindInProgress");
+
+            _pathfindAndMoveToOwned = PluginInterface.GetIpcSubscriber<Vector3, bool, string, bool>($"{Name}.SimpleMove.PathfindAndMoveToOwned");
+            _stopIfOwner = PluginInterface.GetIpcSubscriber<string, bool>($"{Name}.Path.StopIfOwner");
         }
         catch (Exception ex) { ex.Log(); }
     }
@@ -107,6 +116,38 @@ public static class NavmeshIPC
         PluginLog.Information("[HoardFarm] 已把 vnavmesh 對齊鏡頭關回開始前的狀態");
     }
 
-    internal static void PathfindAndMoveTo(Vector3 pos, bool fly) => Execute(() => _pathfindAndMoveTo!.InvokeFunc(pos, fly));
+    private static string Owner => PluginInterface.InternalName;
+
+    // 兩支都在才用帶擁有者的版本：只有一支時送出與停止會對不上擁有者。
+    private static bool OwnedAvailable() => Execute(() => _pathfindAndMoveToOwned!.HasFunction && _stopIfOwner!.HasFunction);
+
+    internal static void PathfindAndMoveTo(Vector3 pos, bool fly)
+    {
+        if (OwnedAvailable())
+            Execute(() => _pathfindAndMoveToOwned!.InvokeFunc(pos, fly, Owner));
+        else
+            Execute(() => _pathfindAndMoveTo!.InvokeFunc(pos, fly));
+    }
+
+    /// <summary>流程停止時呼叫：只停自己送出的導航；vnavmesh 沒有帶擁有者的端點時退回全停（含別人的），並在聊天欄提示一次。</summary>
+    internal static void StopOwn()
+    {
+        if (!PluginInstalled(Name)) return;
+        if (OwnedAvailable())
+        {
+            Execute(() => _stopIfOwner!.InvokeFunc(Owner));
+            return;
+        }
+
+        if (!ownedFallbackNoticed)
+        {
+            ownedFallbackNoticed = true;
+            PluginLog.Information("[HoardFarm] vnavmesh 沒有帶擁有者的導航端點（舊版），停止時改用全部停止");
+            ChatGui.Print($"[HoardFarm] {Strings.HoardFarm_NavmeshOwnedFallbackNotice}");
+        }
+
+        PathfindCancelAll();
+        PathStop();
+    }
     internal static bool PathfindInProgress() => Execute(() => _pathfindInProgress!.InvokeFunc());
 }

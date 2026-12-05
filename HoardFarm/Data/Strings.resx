@@ -329,4 +329,7 @@ HoardFarm has stopped and did nothing else; it did not abandon the duty for you.
         <value>Could not read the Deep Dungeon status window (still not ready {0} seconds after opening it), so HoardFarm cannot check your pomanders.
 This does not mean you are missing pomanders; make sure the Deep Dungeon status window can be shown, then start again.</value>
     </data>
+    <data name="HoardFarm_NavmeshOwnedFallbackNotice" xml:space="preserve">
+        <value>Your vnavmesh is too old to stop only HoardFarm's own navigation, so stopping HoardFarm will stop all vnavmesh navigation (including other plugins'). Update vnavmesh to avoid this.</value>
+    </data>
 </root>

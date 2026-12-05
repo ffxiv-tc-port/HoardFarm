@@ -165,10 +165,7 @@ public class HoardFarmService : IDisposable
 
         // 沒在跑時不碰 vnavmesh：那時的導航是別的插件或使用者自己的。
         if (wasRunning)
-        {
-            NavmeshIPC.PathfindCancelAll();
-            NavmeshIPC.PathStop();
-        }
+            NavmeshIPC.StopOwn();
 
         // 停止、急停、跑完、卸載都經過這裡；沒切過就不碰。
         NavmeshIPC.RestoreAlignCamera();
