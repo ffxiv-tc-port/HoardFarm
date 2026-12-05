@@ -147,9 +147,18 @@ public class HoardFarmService : IDisposable
     public void StopAll(string reason)
     {
         var wasRunning = hoardModeActive || running;
-        hoardModeActive = false;
-        DisableFarm();
-        HoardModeStatus = wasRunning ? string.Format(Strings.HoardFarm_Status_Stopped, reason) : HoardModeStatus;
+        if (wasRunning)
+        {
+            hoardModeActive = false;
+            DisableFarm();
+            HoardModeStatus = string.Format(Strings.HoardFarm_Status_Stopped, reason);
+        }
+        else if (TaskManager.IsBusy)
+        {
+            // 沒在跑時佇列應該是空的；急停寧可多清一次，但不重設狀態、不存檔、不改狀態列。
+            TaskManager.Abort();
+        }
+
         PluginLog.Information($"[HoardFarm] 全部停止（{reason}）：{(wasRunning ? "原本在跑，已中止任務佇列與導航" : "原本就沒在跑")}");
     }
 
@@ -162,6 +171,7 @@ public class HoardFarmService : IDisposable
         HoardModeStatus = "";
         ChatGui.ChatMessage -= OnChatMessage;
         Reset();
+        SaveStatsIfChanged();
 
         // 沒在跑時不碰 vnavmesh：那時的導航是別的插件或使用者自己的。
         if (wasRunning)
@@ -202,9 +212,18 @@ public class HoardFarmService : IDisposable
         if (hoardModeActive) stopAfterRunRequested = true;
     }
 
+    // 累計統計只在真的變了才存：Dalamud 存設定是主執行緒同步落盤。
+    private bool statsDirty;
+
+    private void SaveStatsIfChanged()
+    {
+        if (!statsDirty) return;
+        statsDirty = false;
+        Config.Save();
+    }
+
     private void Reset()
     {
-        Config.Save();
         intuitionUsed = false;
         intuitionSends = 0;
         intuitionFiredAt = -1;
@@ -286,6 +305,7 @@ public class HoardFarmService : IDisposable
 
         SessionTime++;
         Config.OverallTime++;
+        statsDirty = true;
 
         // 卸載期間下面的安全檢查都不跑；重載只要幾秒，真的不見了才停。
         var now = Environment.TickCount64;
@@ -633,6 +653,7 @@ public class HoardFarmService : IDisposable
         {
             SessionRuns++;
             Config.OverallRuns++;
+            statsDirty = true;
             runCounted = true;
         }
 
@@ -752,9 +773,11 @@ public class HoardFarmService : IDisposable
             startedInUserRun = false;
         progress.Reset();
 
-        if (territoryType is HoHMapId11 or HoHMapId21)
+        // 沒在跑時（使用者自己打天之御柱）不重設、不存檔、不改狀態列。
+        if (running && territoryType is HoHMapId11 or HoHMapId21)
         {
             Reset();
+            SaveStatsIfChanged();
             HoardModeStatus = Strings.HoardFarm_Status_Waiting;
         }
     }
@@ -807,6 +830,7 @@ public class HoardFarmService : IDisposable
             hoardFound = true;
             SessionFoundHoards++;
             Config.OverallFoundHoards++;
+            statsDirty = true;
             Achievements.Progress++;
             TaskManager.Abort();
             LeaveDuty(Strings.HoardFarm_Status_Done, Config.LeaveDelayAfterHoard, "挖到寶藏");
