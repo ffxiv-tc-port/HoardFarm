@@ -325,7 +325,9 @@ public class HoardFarmService : IDisposable
             return;
         }
 
-        UpdateObjectPositions();
+        // 這份位置表只給天之御柱裡的搜尋模式用；紅玉海久等時不累積。
+        if (InHoH)
+            UpdateObjectPositions();
         SafetyChecks();
 
         // searchMode 只在進天之御柱時重置；逾時或死亡退出後回到紅玉海時它還是 true。
@@ -611,8 +613,11 @@ public class HoardFarmService : IDisposable
     private void UpdateObjectPositions()
     {
         foreach (var gameObject in ObjectTable)
-            objectPositions.TryAdd(gameObject.EntityId,
-                                   new MapObject(gameObject.EntityId, gameObject.BaseId, gameObject.Position));
+        {
+            var id = gameObject.EntityId;
+            if (!objectPositions.ContainsKey(id))
+                objectPositions[id] = new MapObject(id, gameObject.BaseId, gameObject.Position);
+        }
     }
 
     private bool CheckRetainersReturned()
