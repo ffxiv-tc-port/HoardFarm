@@ -15,23 +15,21 @@ public class DeepDungeonMenuOverlay : Window
         IsOpen = true;
     }
     
+    // 每幀都會進來：便宜的條件先判，掃物件表找九星放最後（只在兩扇視窗之一開著時才掃）。
     public override unsafe bool DrawConditions()
     {
-        if (!InRubySea || !KyuseiInteractable() || !Config.ShowOverlay) return false;
+        if (!Config.ShowOverlay || !InRubySea) return false;
+
+        AtkUnitBase* anchor = null;
         if (TryGetAddonByName<AtkUnitBase>("DeepDungeonMenu", out var menu) && IsAddonReady(menu))
-        {
-            var width = menu->GetRootNode()->Width * menu->GetRootNode()->GetScaleX();
-            Position = new Vector2(menu->X + width - Px(125), menu->Y - Px(40));
-            return true;
-        }
-        
-        if (TryGetAddonByName<AtkUnitBase>("DeepDungeonSaveData", out var save) && IsAddonReady(save))
-        {
-            var width = save->GetRootNode()->Width * save->GetRootNode()->GetScaleX();
-            Position = new Vector2(save->X + width - Px(125), save->Y - Px(40));
-            return true;
-        }
-        return false;
+            anchor = menu;
+        else if (TryGetAddonByName<AtkUnitBase>("DeepDungeonSaveData", out var save) && IsAddonReady(save))
+            anchor = save;
+        if (anchor == null || !KyuseiInteractable()) return false;
+
+        var width = anchor->GetRootNode()->Width * anchor->GetRootNode()->GetScaleX();
+        Position = new Vector2(anchor->X + width - Px(125), anchor->Y - Px(40));
+        return true;
     }
     
     // 浮鈕的位移跟著按鈕字級縮放（出廠字級 16 為準）。
