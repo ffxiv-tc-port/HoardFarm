@@ -15,7 +15,9 @@ public static class DataIDs
     public const ushort HoHMapId1 = 770;
     public const ushort HoHMapId11 = 771;
     public const ushort HoHMapId21 = 772;
-    
+    // 天之御柱全部 10 區（每 10 層一區；第 31 層起依序是 782、773、783、774、784、775、785）。
+    public static readonly HashSet<uint> HoHAllTerritories = [770, 771, 772, 782, 773, 783, 774, 784, 775, 785];
+
     public const uint SenseHoardLogMessageId = 7272;
     public const uint NoHoardLogMessageId = 7273;
     public const uint HoardFoundLogMessageId = 7274;

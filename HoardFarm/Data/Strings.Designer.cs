@@ -873,5 +873,23 @@ namespace HoardFarm.Data {
                 return ResourceManager.GetString("MainWindow_ProgressUnknown_Help", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This Heaven-on-High area (territory {0}) is floor 31 or deeper, which HoardFarm does not support. Th.
+        /// </summary>
+        internal static string HoardFarm_Status_Error_UnsupportedFloor {
+            get {
+                return ResourceManager.GetString("HoardFarm_Status_Error_UnsupportedFloor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to unsupported floor.
+        /// </summary>
+        internal static string HoardFarm_StopReason_UnsupportedFloor {
+            get {
+                return ResourceManager.GetString("HoardFarm_StopReason_UnsupportedFloor", resourceCulture);
+            }
+        }
     }
 }

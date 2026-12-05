@@ -194,7 +194,7 @@ It will take longer overall.</value>
     </data>
     <data name="HoardFarm_Status_Error_Unprepared" xml:space="preserve">
         <value>Please prepare before starting.
-Floor One is not supported.</value>
+The save must be on floor 11 or floor 21 (floors 1-10 are not supported).</value>
     </data>
     <data name="HoardFarm_Status_MoveToHoH" xml:space="preserve">
         <value>Moving to HoH</value>
@@ -299,5 +299,12 @@ and one Concealment.</value>
     </data>
     <data name="HoardFarm_Status_LeavingIn" xml:space="preserve">
         <value>{0} (leaving in {1}s)</value>
+    </data>
+    <data name="HoardFarm_Status_Error_UnsupportedFloor" xml:space="preserve">
+        <value>This Heaven-on-High area (territory {0}) is floor 31 or deeper, which HoardFarm does not support. The save must be on floor 11 or floor 21.
+HoardFarm has stopped and did nothing else; it did not abandon the duty for you.</value>
+    </data>
+    <data name="HoardFarm_StopReason_UnsupportedFloor" xml:space="preserve">
+        <value>unsupported floor</value>
     </data>
 </root>

@@ -193,7 +193,7 @@
     </data>
     <data name="HoardFarm_Status_Error_Unprepared" xml:space="preserve">
         <value>請先做好準備再開始。
-不支援第 1～10 層。</value>
+存檔要在第 11 或第 21 層（不支援第 1～10 層）。</value>
     </data>
     <data name="HoardFarm_Status_MoveToHoH" xml:space="preserve">
         <value>前往天之御柱</value>
@@ -292,5 +292,12 @@
     </data>
     <data name="HoardFarm_Status_LeavingIn" xml:space="preserve">
         <value>{0}（{1} 秒後退出）</value>
+    </data>
+    <data name="HoardFarm_Status_Error_UnsupportedFloor" xml:space="preserve">
+        <value>目前所在的天之御柱地區（{0}）是第 31 層以後，HoardFarm 不支援。存檔要在第 11 或第 21 層。
+已停止，沒有做任何其他動作，也沒有替你退出任務。</value>
+    </data>
+    <data name="HoardFarm_StopReason_UnsupportedFloor" xml:space="preserve">
+        <value>不支援的樓層</value>
     </data>
 </root>

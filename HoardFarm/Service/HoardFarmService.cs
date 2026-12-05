@@ -257,6 +257,13 @@ public class HoardFarmService : IDisposable
 
         lastTick = DateTime.Now;
 
+        // 第 31 層以後的地區沒有任何分支接手；不看佇列忙不忙，進場那一串還在等也要停。
+        if (hoardModeActive && RunGuards.IsUnsupportedHoHTerritory(Player.Territory))
+        {
+            StopOnUnsupportedFloor();
+            return;
+        }
+
         SessionTime++;
         Config.OverallTime++;
 
@@ -561,6 +568,18 @@ public class HoardFarmService : IDisposable
         FinishRun = true;
         leaveDecided = true;
         Enqueue(new LeaveDutyTask());
+    }
+
+    // 只停下並說明，不退出任務、不移動：要不要退出由使用者自己決定。
+    private void StopOnUnsupportedFloor()
+    {
+        var territory = Player.Territory;
+        var message = string.Format(Strings.HoardFarm_Status_Error_UnsupportedFloor, territory);
+        StopAll(Strings.HoardFarm_StopReason_UnsupportedFloor);
+        HoardModeStatus = Strings.HoardFarm_Status_Error;
+        HoardModeError = message;
+        PluginLog.Information($"[HoardFarm] 人在不支援的天之御柱地區 {territory}（第 31 層以後），已停止、沒有退出任務");
+        ChatGui.Print($"[HoardFarm] {message.ReplaceLineEndings(" ")}");
     }
 
     // 只停下並說明，不放棄任務：要不要退出由使用者自己決定。
