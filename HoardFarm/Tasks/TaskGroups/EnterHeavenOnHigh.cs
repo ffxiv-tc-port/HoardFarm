@@ -4,6 +4,7 @@ using Dalamud.Game.ClientState.Conditions;
 using ECommons.Automation;
 using ECommons.DalamudServices;
 using ECommons.GameHelpers;
+using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using HoardFarm.Tasks.Base;
 using HoardFarm.Utils;
@@ -17,36 +18,58 @@ public class EnterHeavenOnHigh : IBaseTaskGroup
     // 「進入任務」確認框只在本組選完存檔後這段時間內按；別的排隊跳出來的同一種框一律不碰。
     private const long ConfirmWindowMs = 30_000;
     private long saveSelectedAt = -1;
+    // 存檔格只送給這一輪自己按「進入」叫出的存檔視窗：重置／轉換存檔模式的同一扇視窗會多讀一格參數。
+    private bool enterPressed;
+    private bool closeLogged;
+    private readonly InteractObjectTask interactKyusei = new(KyuseiDataId);
 
     public unsafe ArrayList GetTaskList()
     {
         var result = new ArrayList();
-        TryGetAddonByName<AtkUnitBase>("DeepDungeonMenu", out var menu);
         TryGetAddonByName<AtkUnitBase>("DeepDungeonSaveData", out var save);
 
         result.Add(WaitForYesAlreadyDisabledTask);
-        if (menu == null && save == null)
-        {
-            result.Add(new InteractObjectTask(KyuseiDataId));
-        }
-
-        if ((menu == null && save == null) || (menu != null && save == null))
-        {
-            result.Add(EnterDuty);
-        }
-
+        if (save != null)
+            result.Add(CloseForeignSave);
+        result.Add(InteractUnlessMenuOpen);
+        result.Add(EnterDuty);
         result.Add(SelectSave);
-        result.Add(new SelectYesnoTask(ConfirmPartyKoMessageId, KoPromptPassed));
+        // 沒選存檔就不會有團滅確認框，不必等滿時限。
+        result.Add(new SelectYesnoTask(ConfirmPartyKoMessageId, () => saveSelectedAt < 0 || KoPromptPassed()));
         result.Add(ConfirmDuty);
         result.Add(WaitTillDutyReady);
         return result;
     }
     
-    private static unsafe bool? EnterDuty()
+    // 關掉之後，選單要嘛回到上一層、要嘛整段對話結束；兩者之一成立才往下走。
+    private unsafe bool? CloseForeignSave()
+    {
+        if (TryGetAddonByName<AtkUnitBase>("DeepDungeonSaveData", out var save))
+        {
+            if (IsAddonReady(save) && EzThrottler.Throttle("HoardFarm.CloseForeignSave", 1000))
+            {
+                if (!closeLogged)
+                    PluginLog.Information("[HoardFarm] 存檔視窗不是這一輪按「進入」叫出的，先關掉重來");
+                closeLogged = true;
+                save->Close(true);
+            }
+
+            return false;
+        }
+
+        if (TryGetAddonByName<AtkUnitBase>("DeepDungeonMenu", out var menu)) return IsAddonReady(menu);
+        return !Svc.Condition[ConditionFlag.OccupiedInQuestEvent];
+    }
+
+    private unsafe bool? InteractUnlessMenuOpen()
+        => TryGetAddonByName<AtkUnitBase>("DeepDungeonMenu", out _) || interactKyusei.Run() == true;
+
+    private unsafe bool? EnterDuty()
     {
         if (TryGetAddonByName<AtkUnitBase>("DeepDungeonMenu", out var menu) && IsAddonReady(menu))
         {
             Callback.Fire(menu, true, 0);
+            enterPressed = true;
             return true;
         }
 
@@ -55,6 +78,12 @@ public class EnterHeavenOnHigh : IBaseTaskGroup
     
     private unsafe bool? SelectSave()
     {
+        if (!enterPressed)
+        {
+            PluginLog.Information("[HoardFarm] 這一輪沒按到「進入」，不對存檔視窗送存檔格");
+            return true;
+        }
+
         if (TryGetAddonByName<AtkUnitBase>("DeepDungeonSaveData", out var menu) && IsAddonReady(menu))
         {
             Callback.Fire(menu, true, Config.HoardModeSave);
