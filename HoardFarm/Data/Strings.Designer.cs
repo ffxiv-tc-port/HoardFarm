@@ -936,5 +936,23 @@ namespace HoardFarm.Data {
                 return ResourceManager.GetString("HoardFarm_NavmeshGoneNotice", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waiting for the Deep Dungeon status window.
+        /// </summary>
+        internal static string HoardFarm_Status_WaitingStatusWindow {
+            get {
+                return ResourceManager.GetString("HoardFarm_Status_WaitingStatusWindow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not read the Deep Dungeon status window (still not ready {0} seconds after opening it), so Hoa.
+        /// </summary>
+        internal static string HoardFarm_Status_Error_StatusWindow {
+            get {
+                return ResourceManager.GetString("HoardFarm_Status_Error_StatusWindow", resourceCulture);
+            }
+        }
     }
 }

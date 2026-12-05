@@ -315,4 +315,11 @@
     <data name="HoardFarm_NavmeshGoneNotice" xml:space="preserve">
         <value>vnavmesh 已卸載超過 {0} 秒，HoardFarm 已停止（沒有替你退出任務）。重新載入 vnavmesh 後再開始。</value>
     </data>
+    <data name="HoardFarm_Status_WaitingStatusWindow" xml:space="preserve">
+        <value>等待深層迷宮狀態視窗</value>
+    </data>
+    <data name="HoardFarm_Status_Error_StatusWindow" xml:space="preserve">
+        <value>讀不到深層迷宮的狀態視窗（叫出後等了 {0} 秒仍沒就緒），無法確認身上的魔陶器。
+這不是魔陶器不夠；請確認深層迷宮的狀態視窗能正常顯示後再開始。</value>
+    </data>
 </root>

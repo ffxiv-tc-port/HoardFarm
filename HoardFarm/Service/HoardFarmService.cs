@@ -64,6 +64,8 @@ public class HoardFarmService : IDisposable
     private readonly ProgressWatch progress = new();
     private const long NavmeshGoneStopMs = 10_000;
     private long navmeshGoneSince = -1;
+    private const long StatusWindowWaitMs = 10_000;
+    private long statusWindowWaitSince = -1;
     private DateTime runStarted;
     private bool safetyUsed;
     private bool searchMode;
@@ -206,6 +208,7 @@ public class HoardFarmService : IDisposable
         intuitionUsed = false;
         intuitionSends = 0;
         intuitionFiredAt = -1;
+        statusWindowWaitSince = -1;
         runCounted = false;
         leaveCancellable = false;
         hoardCoverChosen = false;
@@ -374,11 +377,16 @@ public class HoardFarmService : IDisposable
             {
                 if (!intuitionUsed)
                 {
-                    if (intuitionSends == 0 && !CheckMinimalSetup())
+                    if (intuitionSends == 0)
                     {
-                        Error(
-                            Strings.HoardFarm_Status_Error_MinimalSetup);
-                        return;
+                        // 魔陶器有沒有是讀狀態視窗判斷的：視窗沒就緒時先叫出來等，不要誤報「準備不足」。
+                        if (!WaitForStatusWindow()) return;
+                        if (!CheckMinimalSetup())
+                        {
+                            Error(
+                                Strings.HoardFarm_Status_Error_MinimalSetup);
+                            return;
+                        }
                     }
 
                     StepIntuition();
@@ -456,6 +464,34 @@ public class HoardFarmService : IDisposable
                 LeaveDuty(Strings.HoardFarm_Status_IntuitionNoAnswer, Config.LeaveDelayAfterIntuition, "感知寶藏沒有回應", true);
                 break;
         }
+    }
+
+    /// <summary>回 true＝狀態視窗已就緒；false＝還在等（已叫出），或等太久已走 Error。</summary>
+    private bool WaitForStatusWindow()
+    {
+        if (StatusWindowReady())
+        {
+            statusWindowWaitSince = -1;
+            return true;
+        }
+
+        var now = Environment.TickCount64;
+        if (statusWindowWaitSince < 0)
+        {
+            statusWindowWaitSince = now;
+            PluginLog.Information("[HoardFarm] 深層迷宮狀態視窗沒開或還沒就緒，先叫出來再檢查魔陶器");
+        }
+        else if (RunGuards.ElapsedAtLeast(statusWindowWaitSince, now, StatusWindowWaitMs))
+        {
+            PluginLog.Information($"[HoardFarm] 叫出深層迷宮狀態視窗後等了 {StatusWindowWaitMs / 1000} 秒仍沒就緒，無法判斷魔陶器");
+            Error(string.Format(Strings.HoardFarm_Status_Error_StatusWindow, StatusWindowWaitMs / 1000));
+            return false;
+        }
+
+        if (EzThrottler.Throttle("OpenDeepDungeonStatus", 2000))
+            ShowStatusWindow();
+        HoardModeStatus = Strings.HoardFarm_Status_WaitingStatusWindow;
+        return false;
     }
 
     /// <summary>這一層已送過感知寶藏（不論遊戲有沒有回答）；逾時、倒地、補隱形這些安全檢查從這時起生效。</summary>

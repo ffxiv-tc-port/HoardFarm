@@ -143,6 +143,11 @@ public static class Utils
         return null;
     }
 
+    public static unsafe bool StatusWindowReady()
+        => TryGetAddonByName<AtkUnitBase>("DeepDungeonStatus", out var addon) && IsAddonReady(addon);
+
+    public static unsafe void ShowStatusWindow() => AgentDeepDungeonStatus.Instance()->AgentInterface.Show();
+
     public static unsafe bool CanUsePomander(Pomander pomander)
     {
         if (TryGetAddonByName<AtkUnitBase>("DeepDungeonStatus", out var addon) && IsAddonReady(addon))

@@ -322,4 +322,11 @@ HoardFarm has stopped and did nothing else; it did not abandon the duty for you.
     <data name="HoardFarm_NavmeshGoneNotice" xml:space="preserve">
         <value>vnavmesh has been unloaded for more than {0} seconds, so HoardFarm has stopped (it did not abandon the duty for you). Load vnavmesh again, then start again.</value>
     </data>
+    <data name="HoardFarm_Status_WaitingStatusWindow" xml:space="preserve">
+        <value>Waiting for the Deep Dungeon status window</value>
+    </data>
+    <data name="HoardFarm_Status_Error_StatusWindow" xml:space="preserve">
+        <value>Could not read the Deep Dungeon status window (still not ready {0} seconds after opening it), so HoardFarm cannot check your pomanders.
+This does not mean you are missing pomanders; make sure the Deep Dungeon status window can be shown, then start again.</value>
+    </data>
 </root>
