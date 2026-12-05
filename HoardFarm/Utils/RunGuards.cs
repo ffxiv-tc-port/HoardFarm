@@ -15,6 +15,21 @@ public static class RunGuards
     /// </summary>
     public static bool ShouldStopOutsideRun(bool finishRequested, bool inHoHDuty, bool enteringOrLoading)
         => finishRequested && !inHoHDuty && !enteringOrLoading;
+
+    // ── 感知寶藏：只有遊戲的兩則訊息算答案 ──
+    public const int IntuitionMaxSends = 3;
+    public const long IntuitionResendAfterMs = 5000;
+
+    public enum IntuitionStep { Wait, Send, GiveUp }
+
+    /// <param name="sends">已排出的次數（含排了但沒真的送出去的）。</param>
+    /// <param name="msSinceFired">上一次真的送出後過了多久；從沒送出＝-1。</param>
+    /// <param name="canSend">身上還有感知寶藏、狀態視窗可用。</param>
+    public static IntuitionStep NextIntuitionStep(int sends, long msSinceFired, bool canSend)
+    {
+        if (msSinceFired >= 0 && msSinceFired < IntuitionResendAfterMs) return IntuitionStep.Wait;
+        return sends < IntuitionMaxSends && canSend ? IntuitionStep.Send : IntuitionStep.GiveUp;
+    }
 }
 
 /// <summary>

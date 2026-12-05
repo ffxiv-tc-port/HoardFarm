@@ -40,7 +40,14 @@ public class HoardFarmService : IDisposable
 
     public string HoardModeStatus = "";
     private Vector3 hoardPosition = Vector3.Zero;
+    // 只由遊戲的兩則訊息（有／沒有寶藏）設成 true；送出不算答案。
     private bool intuitionUsed;
+    private int intuitionSends;
+    private long intuitionFiredAt = -1;
+    // 這一層的趟數已算過；和 leaveDecided 分開，取消退出後再退時不重算。
+    private bool runCounted;
+    // 已排的退出是「感知寶藏沒回應」排的、還在退出前等待中：晚到的「有寶藏」可以取消它。
+    private bool leaveCancellable;
     // 每層只決定一次「找到寶藏後用魔石還是隱形」；魔石確認用掉後這一層移動時不再補隱形。
     private bool hoardCoverChosen;
     private bool magiciteCoverUsed;
@@ -194,6 +201,10 @@ public class HoardFarmService : IDisposable
     {
         Config.Save();
         intuitionUsed = false;
+        intuitionSends = 0;
+        intuitionFiredAt = -1;
+        runCounted = false;
+        leaveCancellable = false;
         hoardCoverChosen = false;
         magiciteCoverUsed = false;
         magiciteTaskUntil = DateTime.MinValue;
@@ -348,18 +359,14 @@ public class HoardFarmService : IDisposable
             {
                 if (!intuitionUsed)
                 {
-                    if (!CheckMinimalSetup())
+                    if (intuitionSends == 0 && !CheckMinimalSetup())
                     {
                         Error(
                             Strings.HoardFarm_Status_Error_MinimalSetup);
                         return;
                     }
 
-                    if (CanUsePomander(Pomander.Intuition))
-                    {
-                        Enqueue(new UsePomanderTask(Pomander.Intuition), "Use Intuition");
-                        intuitionUsed = true;
-                    }
+                    StepIntuition();
                 }
                 else
                 {
@@ -412,9 +419,36 @@ public class HoardFarmService : IDisposable
         }
     }
 
+    // 送出感知寶藏後只等遊戲的訊息；沒來就隔一段時間重送，用盡才當逾時退出（晚到的「有寶藏」仍可取消）。
+    private void StepIntuition()
+    {
+        var sinceFired = intuitionFiredAt < 0 ? -1 : Environment.TickCount64 - intuitionFiredAt;
+        switch (RunGuards.NextIntuitionStep(intuitionSends, sinceFired, CanUsePomander(Pomander.Intuition)))
+        {
+            case RunGuards.IntuitionStep.Send:
+                if (intuitionSends > 0)
+                    PluginLog.Information($"[HoardFarm] 感知寶藏送出後 {(sinceFired < 0 ? "?" : (sinceFired / 1000.0).ToString("0.0"))} 秒沒收到遊戲回應，重送（第 {intuitionSends + 1}/{RunGuards.IntuitionMaxSends} 次）");
+                intuitionSends++;
+                var floorRun = runStarted;
+                Enqueue(new UsePomanderTask(Pomander.Intuition, onFired: () =>
+                {
+                    if (runStarted == floorRun) intuitionFiredAt = Environment.TickCount64;
+                }), "Use Intuition");
+                break;
+            case RunGuards.IntuitionStep.GiveUp:
+                if (!leaveDecided)
+                    PluginLog.Information($"[HoardFarm] 感知寶藏排了 {intuitionSends} 次都沒收到遊戲回應（有／沒有寶藏的訊息都沒來），當作逾時退出這一層");
+                LeaveDuty(Strings.HoardFarm_Status_IntuitionNoAnswer, Config.LeaveDelayAfterIntuition, "感知寶藏沒有回應", true);
+                break;
+        }
+    }
+
+    /// <summary>這一層已送過感知寶藏（不論遊戲有沒有回答）；逾時、倒地、補隱形這些安全檢查從這時起生效。</summary>
+    private bool IntuitionAttempted => intuitionUsed || intuitionSends > 0;
+
     private void SafetyChecks()
     {
-        if (InHoH && intuitionUsed)
+        if (InHoH && IntuitionAttempted)
         {
             // 退出那一串還在佇列裡就不再中止重排；跑完仍在層內（退出被擋）時才再送一次。
             if (DateTime.Now.Subtract(runStarted).TotalSeconds > 130 && !Svc.Condition[ConditionFlag.InCombat]
@@ -538,20 +572,23 @@ public class HoardFarmService : IDisposable
 
     /// <param name="delaySeconds">退出前固定等待秒數，0＝立刻。等待是佇列裡的一個任務，停止／急停的 Abort 會連它一起清掉。</param>
     /// <param name="why">只用於等待那一行 log。</param>
-    private void LeaveDuty(string message, int delaySeconds = 0, string? why = null)
+    /// <param name="cancellableByLateHoard">等待期間收到「這一層似乎有寶藏」就取消這次退出；等待 0 秒時沒有可取消的空檔。</param>
+    private void LeaveDuty(string message, int delaySeconds = 0, string? why = null, bool cancellableByLateHoard = false)
     {
         HoardModeStatus = message;
         if (!InHoHDuty) return;
-        // 趟數只在這一層第一次決定退出時算；退出被擋（例如戰鬥中）而重送時不再加。
-        if (!leaveDecided)
+        // 趟數只在這一層第一次決定退出時算；退出被擋（例如戰鬥中）而重送、或取消後再退時不再加。
+        if (!runCounted)
         {
             SessionRuns++;
             Config.OverallRuns++;
+            runCounted = true;
         }
 
         leaveDecided = true;
 
         delaySeconds = Math.Clamp(delaySeconds, 0, Configuration.LeaveDelayMax);
+        leaveCancellable = cancellableByLateHoard && delaySeconds > 0;
         if (delaySeconds > 0)
         {
             PluginLog.Information($"[HoardFarm] {why ?? message}：退出前固定等 {delaySeconds} 秒");
@@ -559,7 +596,11 @@ public class HoardFarmService : IDisposable
             Enqueue(() =>
             {
                 var left = until - DateTime.Now;
-                if (left <= TimeSpan.Zero) return true;
+                if (left <= TimeSpan.Zero)
+                {
+                    leaveCancellable = false;
+                    return true;
+                }
                 HoardModeStatus = string.Format(Strings.HoardFarm_Status_LeavingIn, message, (int)Math.Ceiling(left.TotalSeconds));
                 return false;
             }, (delaySeconds + 10) * 1000, "Wait before leaving");
@@ -580,6 +621,7 @@ public class HoardFarmService : IDisposable
 
         FinishRun = true;
         leaveDecided = true;
+        runCounted = true;
         Enqueue(new LeaveDutyTask());
     }
 
@@ -671,6 +713,13 @@ public class HoardFarmService : IDisposable
             intuitionUsed = true;
             hoardAvailable = true;
             HoardModeStatus = Strings.HoardFarm_Status_HoardFound;
+            if (leaveCancellable)
+            {
+                leaveCancellable = false;
+                leaveDecided = false;
+                TaskManager.Abort();
+                PluginLog.Information("[HoardFarm] 退出前才收到「這一層似乎有寶藏」，取消已排的退出，照常找寶藏");
+            }
         }
 
         if (noHoardMessage.Equals(text))

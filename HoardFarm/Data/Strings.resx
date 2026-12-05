@@ -313,4 +313,7 @@ HoardFarm has stopped and did nothing else; it did not abandon the duty for you.
     <data name="HoardFarm_StopReason_NoProgress" xml:space="preserve">
         <value>no progress</value>
     </data>
+    <data name="HoardFarm_Status_IntuitionNoAnswer" xml:space="preserve">
+        <value>No answer to Intuition</value>
+    </data>
 </root>

@@ -909,5 +909,14 @@ namespace HoardFarm.Data {
                 return ResourceManager.GetString("HoardFarm_StopReason_NoProgress", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No answer to Intuition.
+        /// </summary>
+        internal static string HoardFarm_Status_IntuitionNoAnswer {
+            get {
+                return ResourceManager.GetString("HoardFarm_Status_IntuitionNoAnswer", resourceCulture);
+            }
+        }
     }
 }

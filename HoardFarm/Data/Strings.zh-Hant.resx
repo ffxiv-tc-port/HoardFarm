@@ -306,4 +306,7 @@
     <data name="HoardFarm_StopReason_NoProgress" xml:space="preserve">
         <value>連續沒有進展</value>
     </data>
+    <data name="HoardFarm_Status_IntuitionNoAnswer" xml:space="preserve">
+        <value>感知寶藏沒有回應</value>
+    </data>
 </root>
