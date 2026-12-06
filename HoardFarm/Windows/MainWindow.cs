@@ -61,27 +61,6 @@ public class MainWindow : Window
                         UseShellExecute = true
                     });
                 }
-            },
-
-            new TitleBarButton
-            {
-                Icon = FontAwesomeIcon.Heart,
-                IconOffset = new Vector2(1.5f, 1),
-                ShowTooltip = () =>
-                {
-                    using (_ = ImRaii.Tooltip())
-                    {
-                        ImGui.Text(Strings.MainWindow_SupportMe);
-                    }
-                },
-                Click = _ =>
-                {
-                    Process.Start(new ProcessStartInfo
-                    {
-                        FileName = "https://ko-fi.com/jukkales",
-                        UseShellExecute = true
-                    });
-                }
             }
         ];
     }

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Globalization;
 using Dalamud.Interface;
 using Dalamud.Interface.Windowing;
@@ -15,19 +14,6 @@ public class ConfigWindow() : Window(Strings.ConfigWindow_Title, ImGuiWindowFlag
     public override void Draw()
     {
         ImGui.Text(Strings.ConfigWindow_GreetingText);
-        ImGui.Text(Strings.ConfigWindow_SupportMe);
-        ImGui.PushStyleColor(ImGuiCol.Button, 0xFF000000 | 0x005E5BFF);
-        ImGui.PushStyleColor(ImGuiCol.ButtonActive, 0xDD000000 | 0x005E5BFF);
-        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, 0xAA000000 | 0x005E5BFF);
-
-        if (ImGui.Button(Strings.ConfigWindow_SupportKofi))
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = "https://ko-fi.com/jukkales",
-                UseShellExecute = true
-            });
-
-        ImGui.PopStyleColor(3);
         ImGui.Spacing();
         ImGui.Separator();
         if (ImGui.Button(Strings.ConfigWindow_ResetStatistics))

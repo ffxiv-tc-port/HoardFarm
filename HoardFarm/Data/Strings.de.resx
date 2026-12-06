@@ -44,9 +44,6 @@
     <data name="MainWindow_StopAfter_Runs" xml:space="preserve">
         <value>Durchläufe</value>
     </data>
-    <data name="MainWindow_SupportMe" xml:space="preserve">
-        <value>Unterstützt mich ♥</value>
-    </data>
     <data name="MainWindow_Time" xml:space="preserve">
         <value>Zeit: {0}</value>
     </data>
@@ -161,9 +158,6 @@
     <data name="HoardFarm_Status_EnteringHoH" xml:space="preserve">
         <value>Himmelssäule betreten</value>
     </data>
-    <data name="ConfigWindow_SupportKofi" xml:space="preserve">
-        <value>Unterstützen auf Ko-fi</value>
-    </data>
     <data name="ConfigWindow_Title" xml:space="preserve">
         <value>HoardFarm Konfiguration</value>
     </data>
@@ -200,9 +194,6 @@ und einen Tongefäß des Verschwindens.</value>
     <data name="HoardFarm_Status_Error_Unprepared" xml:space="preserve">
         <value>Bitte bereite dich vor, bevor du startest.
 Ebene Eins wird nicht unterstützt.</value>
-    </data>
-    <data name="ConfigWindow_SupportMe" xml:space="preserve">
-        <value>Du willst mich unterstützen? Kauf mir einen Kaffee!</value>
     </data>
     <data name="MainWindow_DoRetainers_AutoretainerNeeded" xml:space="preserve">
         <value>Diese Funktion erfordert, dass AutoRetainer installiert und konfiguriert ist.</value>

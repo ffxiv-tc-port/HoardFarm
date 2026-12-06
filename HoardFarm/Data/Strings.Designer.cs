@@ -159,24 +159,6 @@ namespace HoardFarm.Data {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Support on Ko-fi.
-        /// </summary>
-        internal static string ConfigWindow_SupportKofi {
-            get {
-                return ResourceManager.GetString("ConfigWindow_SupportKofi", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Wanna support me? Buy me a coffee!.
-        /// </summary>
-        internal static string ConfigWindow_SupportMe {
-            get {
-                return ResourceManager.GetString("ConfigWindow_SupportMe", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to HoardFarm Config.
         /// </summary>
         internal static string ConfigWindow_Title {
@@ -727,15 +709,6 @@ namespace HoardFarm.Data {
         internal static string MainWindow_StopAfter_Runs {
             get {
                 return ResourceManager.GetString("MainWindow_StopAfter_Runs", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Support me ♥.
-        /// </summary>
-        internal static string MainWindow_SupportMe {
-            get {
-                return ResourceManager.GetString("MainWindow_SupportMe", resourceCulture);
             }
         }
         

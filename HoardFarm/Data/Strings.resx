@@ -24,12 +24,6 @@
     <data name="ConfigWindow_GreetingText" xml:space="preserve">
         <value>Actually no really much to configure here.</value>
     </data>
-    <data name="ConfigWindow_SupportMe" xml:space="preserve">
-        <value>Wanna support me? Buy me a coffee!</value>
-    </data>
-    <data name="ConfigWindow_SupportKofi" xml:space="preserve">
-        <value>Support on Ko-fi</value>
-    </data>
     <data name="ConfigWindow_ResetStatistics" xml:space="preserve">
         <value>Reset local statistics</value>
     </data>
@@ -47,9 +41,6 @@
     </data>
     <data name="MainWindow_OpenHelp" xml:space="preserve">
         <value>Open Help</value>
-    </data>
-    <data name="MainWindow_SupportMe" xml:space="preserve">
-        <value>Support me ♥</value>
     </data>
     <data name="MainWindow_EnableHoardFarmMode" xml:space="preserve">
         <value>Enable HoardFarm Mode</value>

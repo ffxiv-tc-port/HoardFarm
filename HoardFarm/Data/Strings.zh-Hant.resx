@@ -17,12 +17,6 @@
     <data name="ConfigWindow_GreetingText" xml:space="preserve">
         <value>這裡其實沒什麼需要設定的。</value>
     </data>
-    <data name="ConfigWindow_SupportMe" xml:space="preserve">
-        <value>想支持原作者？請他喝杯咖啡！</value>
-    </data>
-    <data name="ConfigWindow_SupportKofi" xml:space="preserve">
-        <value>到 Ko-fi 支持原作者</value>
-    </data>
     <data name="ConfigWindow_ResetStatistics" xml:space="preserve">
         <value>重設本機統計</value>
     </data>
@@ -40,9 +34,6 @@
     </data>
     <data name="MainWindow_OpenHelp" xml:space="preserve">
         <value>開啟說明（原作者的 wiki，英文）</value>
-    </data>
-    <data name="MainWindow_SupportMe" xml:space="preserve">
-        <value>支持原作者 ♥</value>
     </data>
     <data name="MainWindow_EnableHoardFarmMode" xml:space="preserve">
         <value>啟用刷寶模式</value>
