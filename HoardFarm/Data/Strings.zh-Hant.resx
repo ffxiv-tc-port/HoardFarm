@@ -316,4 +316,25 @@
     <data name="HoardFarm_NavmeshOwnedFallbackNotice" xml:space="preserve">
         <value>vnavmesh 版本較舊，沒有「只停自己的導航」功能；HoardFarm 停止時改用全部停止，其他插件正在走的路也會一起停。更新 vnavmesh 即可避免。</value>
     </data>
+    <data name="HoardFarm_StopReason_SaveCheck" xml:space="preserve">
+        <value>存檔檢查沒過</value>
+    </data>
+    <data name="HoardFarm_SaveCheck_Empty" xml:space="preserve">
+        <value>存檔 {0} 是空的，遊戲會從第 1 層開始，HoardFarm 不支援。</value>
+    </data>
+    <data name="HoardFarm_SaveCheck_Floor" xml:space="preserve">
+        <value>存檔 {0} 在第 {1} 層。HoardFarm 只刷第 11 或第 21 層的存檔（不支援第 1～10 層；第 31 層以後可能讓存檔失效）。</value>
+    </data>
+    <data name="HoardFarm_SaveCheck_Blocked" xml:space="preserve">
+        <value>遊戲本身不讓存檔 {0} 進入（狀態 {1}：已完成、還沒完成開啟任務，或團滅次數不為 0 進不了深層）。</value>
+    </data>
+    <data name="HoardFarm_SaveCheck_Layout" xml:space="preserve">
+        <value>存檔視窗的內容和 HoardFarm 認得的不一樣（{1}），可能是遊戲改版了，請等 HoardFarm 更新。</value>
+    </data>
+    <data name="HoardFarm_SaveCheck_Unreadable" xml:space="preserve">
+        <value>讀不到存檔 {0} 在第幾層（{1}）。</value>
+    </data>
+    <data name="HoardFarm_SaveCheck_Stopped" xml:space="preserve">
+        <value>已停止，沒有替你選存檔，存檔視窗留著給你自己選。要繼續自動刷，請在主視窗改選第 11 或第 21 層的存檔再按開始。</value>
+    </data>
 </root>

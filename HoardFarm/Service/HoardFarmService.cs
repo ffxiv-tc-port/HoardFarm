@@ -740,6 +740,17 @@ public class HoardFarmService : IDisposable
         ChatGui.Print($"[HoardFarm] {message.ReplaceLineEndings(" ")}");
     }
 
+    /// <summary>選存檔前的檢查沒過：不送存檔格、不關存檔視窗、不移動，只停下並說明。只在 framework 執行緒呼叫。</summary>
+    public void StopOnSaveCheck(string message)
+    {
+        var full = message + "\n" + Strings.HoardFarm_SaveCheck_Stopped;
+        StopAll(Strings.HoardFarm_StopReason_SaveCheck);
+        HoardModeStatus = Strings.HoardFarm_Status_Error;
+        HoardModeError = full;
+        PluginLog.Information($"[HoardFarm] 選存檔前的檢查沒過，已停止、沒有選存檔：{message.ReplaceLineEndings(" ")}");
+        ChatGui.Print($"[HoardFarm] {full.ReplaceLineEndings(" ")}");
+    }
+
     // 只停下並說明，不放棄任務：要不要退出由使用者自己決定。
     private void StopInUserRun(string message)
     {

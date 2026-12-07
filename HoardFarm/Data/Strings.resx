@@ -323,4 +323,25 @@ This does not mean you are missing pomanders; make sure the Deep Dungeon status 
     <data name="HoardFarm_NavmeshOwnedFallbackNotice" xml:space="preserve">
         <value>Your vnavmesh is too old to stop only HoardFarm's own navigation, so stopping HoardFarm will stop all vnavmesh navigation (including other plugins'). Update vnavmesh to avoid this.</value>
     </data>
+    <data name="HoardFarm_StopReason_SaveCheck" xml:space="preserve">
+        <value>save check failed</value>
+    </data>
+    <data name="HoardFarm_SaveCheck_Empty" xml:space="preserve">
+        <value>Savegame {0} is empty; the game would start it from floor 1, which HoardFarm does not support.</value>
+    </data>
+    <data name="HoardFarm_SaveCheck_Floor" xml:space="preserve">
+        <value>Savegame {0} is on floor {1}. HoardFarm only farms saves on floor 11 or floor 21 (floors 1-10 are not supported, and floor 31 or deeper could put the save at risk).</value>
+    </data>
+    <data name="HoardFarm_SaveCheck_Blocked" xml:space="preserve">
+        <value>The game itself will not let savegame {0} enter (status {1}: completed, unlock quest not done, or deeper floors blocked by party KOs).</value>
+    </data>
+    <data name="HoardFarm_SaveCheck_Layout" xml:space="preserve">
+        <value>The save window does not look like the one HoardFarm knows ({1}). The game may have been updated; please wait for a HoardFarm update.</value>
+    </data>
+    <data name="HoardFarm_SaveCheck_Unreadable" xml:space="preserve">
+        <value>Could not read which floor savegame {0} is on ({1}).</value>
+    </data>
+    <data name="HoardFarm_SaveCheck_Stopped" xml:space="preserve">
+        <value>HoardFarm has stopped and did not choose a save; the save window is left open for you to choose yourself. To keep farming, select a save on floor 11 or floor 21 in the main window and start again.</value>
+    </data>
 </root>

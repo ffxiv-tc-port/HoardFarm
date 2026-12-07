@@ -6,6 +6,7 @@ using ECommons.DalamudServices;
 using ECommons.GameHelpers;
 using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using HoardFarm.Data;
 using HoardFarm.Tasks.Base;
 using HoardFarm.Utils;
 
@@ -21,6 +22,9 @@ public class EnterHeavenOnHigh : IBaseTaskGroup
     // 存檔格只送給這一輪自己按「進入」叫出的存檔視窗：重置／轉換存檔模式的同一扇視窗會多讀一格參數。
     private bool enterPressed;
     private bool closeLogged;
+    // 存檔視窗的值還沒填好時最多等這麼久，之後當成讀不到而停下；-1＝還沒開始等。
+    private const long SaveCheckGraceMs = 3_000;
+    private long saveCheckSince = -1;
     private readonly InteractObjectTask interactKyusei = new(KyuseiDataId);
 
     public unsafe ArrayList GetTaskList()
@@ -86,12 +90,45 @@ public class EnterHeavenOnHigh : IBaseTaskGroup
 
         if (TryGetAddonByName<AtkUnitBase>("DeepDungeonSaveData", out var menu) && IsAddonReady(menu))
         {
-            Callback.Fire(menu, true, Config.HoardModeSave);
-            saveSelectedAt = Environment.TickCount64;
+            var slot = Config.HoardModeSave;
+            var snap = SaveSlotReader.Snapshot(menu);
+            var check = SaveSlotCheck.Decide(snap, slot, SaveSlotReader.TitleExpected, SaveSlotReader.FloorSuffix);
+            var now = Environment.TickCount64;
+            if (check.Kind == SaveCheckKind.NotReady)
+            {
+                if (saveCheckSince < 0)
+                    saveCheckSince = now;
+                if (!RunGuards.ElapsedAtLeast(saveCheckSince, now, SaveCheckGraceMs))
+                    return false;
+                check = check with { Kind = SaveCheckKind.Unreadable };
+            }
+
+            PluginLog.Information($"[HoardFarm] 存檔視窗讀值：{SaveSlotCheck.DiagLine(snap, slot, check)}");
+            if (check.Kind != SaveCheckKind.Pass)
+            {
+                HoardService.StopOnSaveCheck(SaveCheckMessage(check, slot));
+                return true;
+            }
+
+            Callback.Fire(menu, true, slot);
+            saveSelectedAt = now;
             return true;
         }
 
         return false;
+    }
+
+    private static string SaveCheckMessage(SaveCheck check, int slot)
+    {
+        var n = slot + 1;
+        return check.Kind switch
+        {
+            SaveCheckKind.EmptySave => string.Format(Strings.HoardFarm_SaveCheck_Empty, n),
+            SaveCheckKind.UnsupportedFloor => string.Format(Strings.HoardFarm_SaveCheck_Floor, n, check.Floor),
+            SaveCheckKind.Blocked => string.Format(Strings.HoardFarm_SaveCheck_Blocked, n, check.Status),
+            SaveCheckKind.LayoutMismatch => string.Format(Strings.HoardFarm_SaveCheck_Layout, n, check.Detail),
+            _ => string.Format(Strings.HoardFarm_SaveCheck_Unreadable, n, check.Detail),
+        };
     }
 
     private unsafe bool? ConfirmDuty()

@@ -864,6 +864,69 @@ namespace HoardFarm.Data {
                 return ResourceManager.GetString("HoardFarm_StopReason_UnsupportedFloor", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to save check failed.
+        /// </summary>
+        internal static string HoardFarm_StopReason_SaveCheck {
+            get {
+                return ResourceManager.GetString("HoardFarm_StopReason_SaveCheck", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Savegame {0} is empty; the game would start it from floor 1, which HoardFarm does not support..
+        /// </summary>
+        internal static string HoardFarm_SaveCheck_Empty {
+            get {
+                return ResourceManager.GetString("HoardFarm_SaveCheck_Empty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Savegame {0} is on floor {1}. HoardFarm only farms saves on floor 11 or floor 21 (floors 1-10 are no.
+        /// </summary>
+        internal static string HoardFarm_SaveCheck_Floor {
+            get {
+                return ResourceManager.GetString("HoardFarm_SaveCheck_Floor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The game itself will not let savegame {0} enter (status {1}: completed, unlock quest not done, or de.
+        /// </summary>
+        internal static string HoardFarm_SaveCheck_Blocked {
+            get {
+                return ResourceManager.GetString("HoardFarm_SaveCheck_Blocked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The save window does not look like the one HoardFarm knows ({1}). The game may have been updated; pl.
+        /// </summary>
+        internal static string HoardFarm_SaveCheck_Layout {
+            get {
+                return ResourceManager.GetString("HoardFarm_SaveCheck_Layout", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Could not read which floor savegame {0} is on ({1})..
+        /// </summary>
+        internal static string HoardFarm_SaveCheck_Unreadable {
+            get {
+                return ResourceManager.GetString("HoardFarm_SaveCheck_Unreadable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to HoardFarm has stopped and did not choose a save; the save window is left open for you to choose your.
+        /// </summary>
+        internal static string HoardFarm_SaveCheck_Stopped {
+            get {
+                return ResourceManager.GetString("HoardFarm_SaveCheck_Stopped", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to {0} rounds of "{1}" in a row made no progress (no zone change, did not enter, and did not get closer.
