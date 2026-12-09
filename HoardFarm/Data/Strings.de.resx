@@ -225,4 +225,7 @@ Insgesamt dauert es dadurch länger.</value>
     <data name="MainWindow_RemainingTimeDays" xml:space="preserve">
         <value>Du wirst mindestens {0} Tage und {1} benötigen, um das Achievement abzuschließen.</value>
     </data>
+  <data name="ConfigWindow_OpenHoardfarmOverlay_Short">
+        <value>Zeige "HoardFarm öffnen"-Overlay###OpenHoardfarmOverlay</value>
+  </data>
 </root>

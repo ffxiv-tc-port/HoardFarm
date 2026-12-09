@@ -344,4 +344,7 @@ This does not mean you are missing pomanders; make sure the Deep Dungeon status 
     <data name="HoardFarm_SaveCheck_Stopped" xml:space="preserve">
         <value>HoardFarm has stopped and did not choose a save; the save window is left open for you to choose yourself. To keep farming, select a save on floor 11 or floor 21 in the main window and start again.</value>
     </data>
+  <data name="ConfigWindow_OpenHoardfarmOverlay_Short">
+        <value>Show "Open Hoardfarm" button###OpenHoardfarmOverlay</value>
+  </data>
 </root>

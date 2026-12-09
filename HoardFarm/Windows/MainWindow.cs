@@ -9,6 +9,7 @@ using Dalamud.Interface.Windowing;
 using HoardFarm.Data;
 using HoardFarm.IPC;
 using HoardFarm.Model;
+using TcUiKit;
 
 namespace HoardFarm.Windows;
 
@@ -144,21 +145,13 @@ public class MainWindow : Window
         if (ImGui.RadioButton(Strings.MainWindow_FarmMode_Efficiency, ref conf.HoardFarmMode, Configuration.HoardFarmModeEfficiency))
             Config.Save();
 
-        ImGui.SameLine();
-        ImGui.PushFont(UiBuilder.IconFont);
-        ImGui.Text(FontAwesomeIcon.QuestionCircle.ToIconString());
-        ImGui.PopFont();
-        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.MainWindow_FarmMode_Efficiency_Help);
+        TcUi.InfoMarker(Strings.MainWindow_FarmMode_Efficiency_Help);
 
         if (ImGui.RadioButton(Strings.MainWindow_FarmMode_Safety, ref conf.HoardFarmMode, Configuration.HoardFarmModeSafety))
             Config.Save();
 
 
-        ImGui.SameLine();
-        ImGui.PushFont(UiBuilder.IconFont);
-        ImGui.Text(FontAwesomeIcon.QuestionCircle.ToIconString());
-        ImGui.PopFont();
-        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.MainWindow_FarmMode_Safety_Help);
+        TcUi.InfoMarker(Strings.MainWindow_FarmMode_Safety_Help);
 
         ImGui.Unindent(Px(15));
         ImGui.EndGroup();

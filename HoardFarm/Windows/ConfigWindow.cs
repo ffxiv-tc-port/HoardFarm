@@ -6,6 +6,7 @@ using Dalamud.Interface.Windowing;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Game;
 using HoardFarm.Data;
+using TcUiKit;
 
 namespace HoardFarm.Windows;
 
@@ -44,10 +45,11 @@ public class ConfigWindow() : Window(Strings.ConfigWindow_Title, ImGuiWindowFlag
             ImGui.EndCombo();
         }
         
-        if (ImGui.Checkbox(Strings.ConfigWindow_OpenHoardfarmOverlay, ref Config.ShowOverlay))
+        if (ImGui.Checkbox(Strings.ConfigWindow_OpenHoardfarmOverlay_Short, ref Config.ShowOverlay))
         {
             Config.Save();
         }
+        TcUi.InfoMarker(Strings.ConfigWindow_OpenHoardfarmOverlay);
 
         ImGui.Spacing();
         ImGui.Separator();

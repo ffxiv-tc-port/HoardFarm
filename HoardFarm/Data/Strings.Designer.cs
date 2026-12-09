@@ -999,5 +999,14 @@ namespace HoardFarm.Data {
                 return ResourceManager.GetString("HoardFarm_NavmeshOwnedFallbackNotice", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show "Open Hoardfarm" button###OpenHoardfarmOverlay.
+        /// </summary>
+        internal static string ConfigWindow_OpenHoardfarmOverlay_Short {
+            get {
+                return ResourceManager.GetString("ConfigWindow_OpenHoardfarmOverlay_Short", resourceCulture);
+            }
+        }
     }
 }

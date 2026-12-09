@@ -337,4 +337,7 @@
     <data name="HoardFarm_SaveCheck_Stopped" xml:space="preserve">
         <value>已停止，沒有替你選存檔，存檔視窗留著給你自己選。要繼續自動刷，請在主視窗改選第 11 或第 21 層的存檔再按開始。</value>
     </data>
+  <data name="ConfigWindow_OpenHoardfarmOverlay_Short">
+        <value>顯示「開啟 HoardFarm」按鈕###OpenHoardfarmOverlay</value>
+  </data>
 </root>
