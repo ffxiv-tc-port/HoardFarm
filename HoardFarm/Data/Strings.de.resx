@@ -44,9 +44,6 @@
     <data name="MainWindow_StopAfter_Runs" xml:space="preserve">
         <value>Durchläufe</value>
     </data>
-    <data name="MainWindow_SupportMe" xml:space="preserve">
-        <value>Unterstützt mich ♥</value>
-    </data>
     <data name="MainWindow_Time" xml:space="preserve">
         <value>Zeit: {0}</value>
     </data>
@@ -110,9 +107,6 @@
     <data name="HoardFarm_Status_WaitingNavmesh" xml:space="preserve">
         <value>Warte auf vnavmesh</value>
     </data>
-    <data name="MainWindow_DoRetainers" xml:space="preserve">
-        <value>Gehilfen:</value>
-    </data>
     <data name="MainWindow_DoRetainers_AllDone" xml:space="preserve">
         <value>Wenn ALLE Gehilfen fertig sind</value>
     </data>
@@ -136,9 +130,6 @@
     </data>
     <data name="HoardFarm_Status_PlayerDied" xml:space="preserve">
         <value>Spieler tot</value>
-    </data>
-    <data name="HoardFarm_Status_RetainerRunning" xml:space="preserve">
-        <value>Gehilfen losschicken</value>
     </data>
     <data name="HoardFarm_Status_Running" xml:space="preserve">
         <value>Läuft</value>
@@ -167,29 +158,11 @@
     <data name="HoardFarm_Status_EnteringHoH" xml:space="preserve">
         <value>Himmelssäule betreten</value>
     </data>
-    <data name="ConfigWindow_WaitBetween" xml:space="preserve">
-        <value>Warte zwischen:</value>
-    </data>
-    <data name="ConfigWindow_Seconds" xml:space="preserve">
-        <value>%d Sekunden</value>
-    </data>
-    <data name="ConfigWindow_SlowMode" xml:space="preserve">
-        <value>Langsamer Modus</value>
-    </data>
-    <data name="ConfigWindow_SupportKofi" xml:space="preserve">
-        <value>Unterstützen auf Ko-fi</value>
-    </data>
     <data name="ConfigWindow_Title" xml:space="preserve">
         <value>HoardFarm Konfiguration</value>
     </data>
     <data name="DeepDungeonMenuOverlay_OpenHoardfarm" xml:space="preserve">
         <value>HoardFarm öffnen</value>
-    </data>
-    <data name="ConfigWindow_And" xml:space="preserve">
-        <value>und</value>
-    </data>
-    <data name="ConfigWindow_DisableStatisticGathering" xml:space="preserve">
-        <value>Statistik sammeln deaktivieren</value>
     </data>
     <data name="MainWindow_FarmMode" xml:space="preserve">
         <value>Farm-Modus:</value>
@@ -200,21 +173,11 @@
     <data name="MainWindow_EnableHoardFarmMode" xml:space="preserve">
         <value>HoardFarm aktivieren</value>
     </data>
-    <data name="ConfigWindow_DisableStatisticGathering_Help" xml:space="preserve">
-        <value>Deaktiviert das globale Sammeln von Laufzeiten und gefundenen Schätzen.
-Wird ausschließlich verwendet, um eine genaue globale Statistik zu erstellen.
-Sendet nur die Laufzeit, wenn ein Schatz gefunden wurde, sowie die Reisezeit zum Hoard.
-Charakterdaten, Zeitstempel oder andere identifizierende Informationen werden NIEMALS gesendet!</value>
-    </data>
     <data name="ConfigWindow_GreetingText" xml:space="preserve">
         <value>Hier gibt es eigentlich nicht viel zu konfigurieren.</value>
     </data>
     <data name="ConfigWindow_OpenHoardfarmOverlay" xml:space="preserve">
         <value>Zeige "HoardFarm öffnen"-Overlay</value>
-    </data>
-    <data name="ConfigWindow_SlowMode_Help" xml:space="preserve">
-        <value>Der Langsame-Modus wartet ein par Sekunden, bevor er erneut den Inhalt anmeldet.
-Nicht wirklich notwendig, aber manche fühlen sich damit wohler.</value>
     </data>
     <data name="HoardFarm_CommandHelp" xml:space="preserve">
         <value>Öffnet das HoardFarm-Fenster.
@@ -232,14 +195,8 @@ und einen Tongefäß des Verschwindens.</value>
         <value>Bitte bereite dich vor, bevor du startest.
 Ebene Eins wird nicht unterstützt.</value>
     </data>
-    <data name="ConfigWindow_SupportMe" xml:space="preserve">
-        <value>Du willst mich unterstützen? Kauf mir einen Kaffee!</value>
-    </data>
     <data name="MainWindow_DoRetainers_AutoretainerNeeded" xml:space="preserve">
         <value>Diese Funktion erfordert, dass AutoRetainer installiert und konfiguriert ist.</value>
-    </data>
-    <data name="MainWindow_DoRetainers_Port" xml:space="preserve">
-        <value>Portet nach Limsa Lominsa und führt die Gehilfen zwischen den Läufen aus, falls abgeschlossen.</value>
     </data>
     <data name="MainWindow_DoRetainers_WrongWorld" xml:space="preserve">
         <value>Bitte überprüfe den aktuellen Weltnamen oder deine Inventarslots.</value>
@@ -268,4 +225,7 @@ Insgesamt dauert es dadurch länger.</value>
     <data name="MainWindow_RemainingTimeDays" xml:space="preserve">
         <value>Du wirst mindestens {0} Tage und {1} benötigen, um das Achievement abzuschließen.</value>
     </data>
+  <data name="ConfigWindow_OpenHoardfarmOverlay_Short">
+        <value>Zeige "HoardFarm öffnen"-Overlay###OpenHoardfarmOverlay</value>
+  </data>
 </root>

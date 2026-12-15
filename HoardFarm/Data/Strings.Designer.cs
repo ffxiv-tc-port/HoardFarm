@@ -60,36 +60,6 @@ namespace HoardFarm.Data {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to and.
-        /// </summary>
-        internal static string ConfigWindow_And {
-            get {
-                return ResourceManager.GetString("ConfigWindow_And", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disable statistic gathering.
-        /// </summary>
-        internal static string ConfigWindow_DisableStatisticGathering {
-            get {
-                return ResourceManager.GetString("ConfigWindow_DisableStatisticGathering", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disables global gathering of runtimes and found hoards.
-        ///Purely used to build a accurate global statistic.
-        ///Only sends time of a run, if a hoard is found and the travel time to hoard.
-        ///Character, timestamp or any other identifying info will NEVER send!.
-        /// </summary>
-        internal static string ConfigWindow_DisableStatisticGathering_Help {
-            get {
-                return ResourceManager.GetString("ConfigWindow_DisableStatisticGathering_Help", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Actually no really much to configure here..
         /// </summary>
         internal static string ConfigWindow_GreetingText {
@@ -189,66 +159,11 @@ namespace HoardFarm.Data {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to %d seconds.
-        /// </summary>
-        internal static string ConfigWindow_Seconds {
-            get {
-                return ResourceManager.GetString("ConfigWindow_Seconds", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Slower mode.
-        /// </summary>
-        internal static string ConfigWindow_SlowMode {
-            get {
-                return ResourceManager.GetString("ConfigWindow_SlowMode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Slow mode will wait some seconds before requeue again.
-        ///Not really necessary, but makes some people feel better..
-        /// </summary>
-        internal static string ConfigWindow_SlowMode_Help {
-            get {
-                return ResourceManager.GetString("ConfigWindow_SlowMode_Help", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Support on Ko-fi.
-        /// </summary>
-        internal static string ConfigWindow_SupportKofi {
-            get {
-                return ResourceManager.GetString("ConfigWindow_SupportKofi", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Wanna support me? Buy me a coffee!.
-        /// </summary>
-        internal static string ConfigWindow_SupportMe {
-            get {
-                return ResourceManager.GetString("ConfigWindow_SupportMe", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to HoardFarm Config.
         /// </summary>
         internal static string ConfigWindow_Title {
             get {
                 return ResourceManager.GetString("ConfigWindow_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Wait between:.
-        /// </summary>
-        internal static string ConfigWindow_WaitBetween {
-            get {
-                return ResourceManager.GetString("ConfigWindow_WaitBetween", resourceCulture);
             }
         }
         
@@ -387,11 +302,11 @@ namespace HoardFarm.Data {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Retainer Running.
+        ///   Looks up a localized string similar to Retainers returned (stopped).
         /// </summary>
-        internal static string HoardFarm_Status_RetainerRunning {
+        internal static string HoardFarm_Status_RetainersReturned {
             get {
-                return ResourceManager.GetString("HoardFarm_Status_RetainerRunning", resourceCulture);
+                return ResourceManager.GetString("HoardFarm_Status_RetainersReturned", resourceCulture);
             }
         }
         
@@ -441,11 +356,65 @@ namespace HoardFarm.Data {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Using magicite.
+        /// </summary>
+        internal static string HoardFarm_Status_UsingMagicite {
+            get {
+                return ResourceManager.GetString("HoardFarm_Status_UsingMagicite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wait before leaving after Intuition (seconds):
+        /// </summary>
+        internal static string ConfigWindow_LeaveDelayAfterIntuition {
+            get {
+                return ResourceManager.GetString("ConfigWindow_LeaveDelayAfterIntuition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wait before leaving after finding the hoard (seconds):
+        /// </summary>
+        internal static string ConfigWindow_LeaveDelayAfterHoard {
+            get {
+                return ResourceManager.GetString("ConfigWindow_LeaveDelayAfterHoard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fixed number of seconds, no randomness. 0 = leave immediately. Stopping the farm cancels the wait at once.
+        /// </summary>
+        internal static string ConfigWindow_LeaveDelay_Help {
+            get {
+                return ResourceManager.GetString("ConfigWindow_LeaveDelay_Help", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} (leaving in {1}s)
+        /// </summary>
+        internal static string HoardFarm_Status_LeavingIn {
+            get {
+                return ResourceManager.GetString("HoardFarm_Status_LeavingIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Waiting.
         /// </summary>
         internal static string HoardFarm_Status_Waiting {
             get {
                 return ResourceManager.GetString("HoardFarm_Status_Waiting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In Duty Finder queue.
+        /// </summary>
+        internal static string HoardFarm_Status_InDutyQueue {
+            get {
+                return ResourceManager.GetString("HoardFarm_Status_InDutyQueue", resourceCulture);
             }
         }
         
@@ -459,7 +428,7 @@ namespace HoardFarm.Data {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Do retainers:.
+        ///   Looks up a localized string similar to Stop when retainers return:.
         /// </summary>
         internal static string MainWindow_DoRetainers {
             get {
@@ -495,16 +464,16 @@ namespace HoardFarm.Data {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ports to Limsa Lominsa and runs retainers between runs if done..
+        ///   Looks up a localized string similar to Between runs, if retainer ventures are done, HoardFarm stops in the Ruby Sea and tells you in chat. It never turns on AutoRetainer or changes its settings for you..
         /// </summary>
-        internal static string MainWindow_DoRetainers_Port {
+        internal static string MainWindow_DoRetainers_StopNotice {
             get {
-                return ResourceManager.GetString("MainWindow_DoRetainers_Port", resourceCulture);
+                return ResourceManager.GetString("MainWindow_DoRetainers_StopNotice", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please check the current world name or Inventory slot..
+        ///   Looks up a localized string similar to Not on your home world, or fewer than 5 free inventory slots: HoardFarm will not stop even if retainers return..
         /// </summary>
         internal static string MainWindow_DoRetainers_WrongWorld {
             get {
@@ -744,15 +713,6 @@ namespace HoardFarm.Data {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Support me ♥.
-        /// </summary>
-        internal static string MainWindow_SupportMe {
-            get {
-                return ResourceManager.GetString("MainWindow_SupportMe", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Time: {0}.
         /// </summary>
         internal static string MainWindow_Time {
@@ -794,6 +754,258 @@ namespace HoardFarm.Data {
         internal static string MainWindow_vnavmeshRequired {
             get {
                 return ResourceManager.GetString("MainWindow_vnavmeshRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped ({0}).
+        /// </summary>
+        internal static string HoardFarm_Status_Stopped {
+            get {
+                return ResourceManager.GetString("HoardFarm_Status_Stopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to plugin unloaded.
+        /// </summary>
+        internal static string HoardFarm_StopReason_Unload {
+            get {
+                return ResourceManager.GetString("HoardFarm_StopReason_Unload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to logged out.
+        /// </summary>
+        internal static string HoardFarm_StopReason_Logout {
+            get {
+                return ResourceManager.GetString("HoardFarm_StopReason_Logout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your retainers have returned, so HoardFarm has stopped. Handle your retainers yourself (you can start AutoRetainer manually), then start again. To keep farming without stopping, turn off "Stop when retainers return"..
+        /// </summary>
+        internal static string HoardFarm_RetainersReturnedNotice {
+            get {
+                return ResourceManager.GetString("HoardFarm_RetainersReturnedNotice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to /hoardfarm stop.
+        /// </summary>
+        internal static string HoardFarm_StopReason_Command {
+            get {
+                return ResourceManager.GetString("HoardFarm_StopReason_Command", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to stopped manually.
+        /// </summary>
+        internal static string HoardFarm_StopReason_Manual {
+            get {
+                return ResourceManager.GetString("HoardFarm_StopReason_Manual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The plugin did not abandon this run; leave it yourself if you want to..
+        /// </summary>
+        internal static string HoardFarm_Status_Error_NotLeaving {
+            get {
+                return ResourceManager.GetString("HoardFarm_Status_Error_NotLeaving", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Traditional Chinese.
+        /// </summary>
+        internal static string ConfigWindow_Language_zhHant {
+            get {
+                return ResourceManager.GetString("ConfigWindow_Language_zhHant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Progress: ? / {0}.
+        /// </summary>
+        internal static string MainWindow_ProgressUnknown {
+            get {
+                return ResourceManager.GetString("MainWindow_ProgressUnknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No achievement progress received yet (it is requested when this window opens)..
+        /// </summary>
+        internal static string MainWindow_ProgressUnknown_Help {
+            get {
+                return ResourceManager.GetString("MainWindow_ProgressUnknown_Help", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This Heaven-on-High area (territory {0}) is floor 31 or deeper, which HoardFarm does not support. Th.
+        /// </summary>
+        internal static string HoardFarm_Status_Error_UnsupportedFloor {
+            get {
+                return ResourceManager.GetString("HoardFarm_Status_Error_UnsupportedFloor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to unsupported floor.
+        /// </summary>
+        internal static string HoardFarm_StopReason_UnsupportedFloor {
+            get {
+                return ResourceManager.GetString("HoardFarm_StopReason_UnsupportedFloor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to save check failed.
+        /// </summary>
+        internal static string HoardFarm_StopReason_SaveCheck {
+            get {
+                return ResourceManager.GetString("HoardFarm_StopReason_SaveCheck", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Savegame {0} is empty; the game would start it from floor 1, which HoardFarm does not support..
+        /// </summary>
+        internal static string HoardFarm_SaveCheck_Empty {
+            get {
+                return ResourceManager.GetString("HoardFarm_SaveCheck_Empty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Savegame {0} is on floor {1}. HoardFarm only farms saves on floor 11 or floor 21 (floors 1-10 are no.
+        /// </summary>
+        internal static string HoardFarm_SaveCheck_Floor {
+            get {
+                return ResourceManager.GetString("HoardFarm_SaveCheck_Floor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The game itself will not let savegame {0} enter (status {1}: completed, unlock quest not done, or de.
+        /// </summary>
+        internal static string HoardFarm_SaveCheck_Blocked {
+            get {
+                return ResourceManager.GetString("HoardFarm_SaveCheck_Blocked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The save window does not look like the one HoardFarm knows ({1}). The game may have been updated; pl.
+        /// </summary>
+        internal static string HoardFarm_SaveCheck_Layout {
+            get {
+                return ResourceManager.GetString("HoardFarm_SaveCheck_Layout", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Could not read which floor savegame {0} is on ({1})..
+        /// </summary>
+        internal static string HoardFarm_SaveCheck_Unreadable {
+            get {
+                return ResourceManager.GetString("HoardFarm_SaveCheck_Unreadable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to HoardFarm has stopped and did not choose a save; the save window is left open for you to choose your.
+        /// </summary>
+        internal static string HoardFarm_SaveCheck_Stopped {
+            get {
+                return ResourceManager.GetString("HoardFarm_SaveCheck_Stopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} rounds of "{1}" in a row made no progress (no zone change, did not enter, and did not get closer.
+        /// </summary>
+        internal static string HoardFarm_NoProgressNotice {
+            get {
+                return ResourceManager.GetString("HoardFarm_NoProgressNotice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to no progress.
+        /// </summary>
+        internal static string HoardFarm_StopReason_NoProgress {
+            get {
+                return ResourceManager.GetString("HoardFarm_StopReason_NoProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No answer to Intuition.
+        /// </summary>
+        internal static string HoardFarm_Status_IntuitionNoAnswer {
+            get {
+                return ResourceManager.GetString("HoardFarm_Status_IntuitionNoAnswer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to vnavmesh unloaded.
+        /// </summary>
+        internal static string HoardFarm_StopReason_NavmeshGone {
+            get {
+                return ResourceManager.GetString("HoardFarm_StopReason_NavmeshGone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to vnavmesh has been unloaded for more than {0} seconds, so HoardFarm has stopped (it did not abandon t.
+        /// </summary>
+        internal static string HoardFarm_NavmeshGoneNotice {
+            get {
+                return ResourceManager.GetString("HoardFarm_NavmeshGoneNotice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waiting for the Deep Dungeon status window.
+        /// </summary>
+        internal static string HoardFarm_Status_WaitingStatusWindow {
+            get {
+                return ResourceManager.GetString("HoardFarm_Status_WaitingStatusWindow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not read the Deep Dungeon status window (still not ready {0} seconds after opening it), so Hoa.
+        /// </summary>
+        internal static string HoardFarm_Status_Error_StatusWindow {
+            get {
+                return ResourceManager.GetString("HoardFarm_Status_Error_StatusWindow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your vnavmesh is too old to stop only HoardFarm's own navigation, so stopping HoardFarm will stop al.
+        /// </summary>
+        internal static string HoardFarm_NavmeshOwnedFallbackNotice {
+            get {
+                return ResourceManager.GetString("HoardFarm_NavmeshOwnedFallbackNotice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show "Open Hoardfarm" button###OpenHoardfarmOverlay.
+        /// </summary>
+        internal static string ConfigWindow_OpenHoardfarmOverlay_Short {
+            get {
+                return ResourceManager.GetString("ConfigWindow_OpenHoardfarmOverlay_Short", resourceCulture);
             }
         }
     }
