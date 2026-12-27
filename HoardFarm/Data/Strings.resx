@@ -323,6 +323,9 @@ This does not mean you are missing pomanders; make sure the Deep Dungeon status 
     <data name="HoardFarm_NavmeshOwnedFallbackNotice" xml:space="preserve">
         <value>Your vnavmesh is too old to stop only HoardFarm's own navigation, so stopping HoardFarm will stop all vnavmesh navigation (including other plugins'). Update vnavmesh to avoid this.</value>
     </data>
+    <data name="HoardFarm_BossModAiOnNotice" xml:space="preserve">
+        <value>BossMod Reborn (BMR) AI is on. It also moves and picks targets on its own in Heaven-on-High, so it may fight HoardFarm over movement. Consider turning BMR AI off first (/bmrai off); HoardFarm will not turn it off for you.</value>
+    </data>
     <data name="HoardFarm_StopReason_SaveCheck" xml:space="preserve">
         <value>save check failed</value>
     </data>

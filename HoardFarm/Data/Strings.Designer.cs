@@ -999,6 +999,15 @@ namespace HoardFarm.Data {
                 return ResourceManager.GetString("HoardFarm_NavmeshOwnedFallbackNotice", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to BossMod Reborn (BMR) AI is on.
+        /// </summary>
+        internal static string HoardFarm_BossModAiOnNotice {
+            get {
+                return ResourceManager.GetString("HoardFarm_BossModAiOnNotice", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Show "Open Hoardfarm" button###OpenHoardfarmOverlay.

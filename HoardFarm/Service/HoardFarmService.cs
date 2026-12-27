@@ -6,6 +6,8 @@ using System.Threading;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Text;
 using Dalamud.Game.Text.SeStringHandling;
+using Dalamud.Plugin.Ipc;
+using Dalamud.Plugin.Ipc.Exceptions;
 using Dalamud.Plugin.Services;
 using Dalamud.Utility;
 using ECommons.DalamudServices;
@@ -202,6 +204,35 @@ public class HoardFarmService : IDisposable
         HoardModeStatus = Strings.HoardFarm_Status_Running;
         HoardModeError = "";
         ChatGui.ChatMessage += OnChatMessage;
+        NoticeIfBossModAiOn();
+    }
+
+    // 簽章逐字對應 BossmodReborn 的 BossMod.AI.IsEnabled() -> bool。
+    private ICallGateSubscriber<bool>? bmrAiIsEnabled;
+
+    // 只在開始時提示一次；刻意不替使用者關 BMR 的 AI（要不要關由使用者決定）。
+    private void NoticeIfBossModAiOn()
+    {
+        bool aiOn;
+        try
+        {
+            bmrAiIsEnabled ??= PluginInterface.GetIpcSubscriber<bool>("BossMod.AI.IsEnabled");
+            aiOn = bmrAiIsEnabled.InvokeFunc();
+        }
+        catch (IpcNotReadyError)
+        {
+            PluginLog.Information("[HoardFarm] 開始時沒檢查 BMR 的 AI：BossModReborn 沒載入（BossMod.AI.IsEnabled 未就緒）");
+            return;
+        }
+        catch (Exception ex)
+        {
+            PluginLog.Information($"[HoardFarm] 開始時沒檢查 BMR 的 AI：問 BossMod.AI.IsEnabled 失敗（{ex.GetType().Name}：{ex.Message}）");
+            return;
+        }
+
+        if (!aiOn) return;
+        PluginLog.Information("[HoardFarm] 開始時 BMR 的 AI 開著，已在聊天欄提示可能搶移動");
+        ChatGui.Print($"[HoardFarm] {Strings.HoardFarm_BossModAiOnNotice}");
     }
 
     /// <summary>這一趟跑完（回到紅玉海）再停；沒在跑時不做事。只在 framework 執行緒呼叫。</summary>

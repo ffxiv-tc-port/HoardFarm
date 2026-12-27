@@ -316,6 +316,9 @@
     <data name="HoardFarm_NavmeshOwnedFallbackNotice" xml:space="preserve">
         <value>vnavmesh 版本較舊，沒有「只停自己的導航」功能；HoardFarm 停止時改用全部停止，其他插件正在走的路也會一起停。更新 vnavmesh 即可避免。</value>
     </data>
+    <data name="HoardFarm_BossModAiOnNotice" xml:space="preserve">
+        <value>BossMod Reborn（BMR）的 AI 開著：它在天之御柱也會自己移動、選目標，可能和 HoardFarm 搶移動。建議先關掉 BMR 的 AI（/bmrai off）；HoardFarm 不會替你關。</value>
+    </data>
     <data name="HoardFarm_StopReason_SaveCheck" xml:space="preserve">
         <value>存檔檢查沒過</value>
     </data>
